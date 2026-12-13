@@ -96,15 +96,19 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 
 ### Verification Screenshots
 
-- **Registers (`info registers`):**
-  ![Registers](docs/screenshots/registers.png)
+### Verification Screenshots
 
-- **Part B Memory Values (`stored_*`):**
-  ![Part B Memory Values](docs/screenshots/memory_transfer.png)
+- Registers (`info registers`):
 
-- **Part C Arithmetic Results (`res_*`):**
-  ![Part C Arithmetic Results](docs/screenshots/memory_arithmetic.png)
+<img src="docs/screenshots/registers.png" alt="Registers" width="480" />
 
+- Part B Memory Values (`stored_*`):
+
+<img src="docs/screenshots/memory_transfer.png" alt="Memory Transfer" width="480" />
+
+- Part C Arithmetic Results (`res_*`):
+
+<img src="docs/screenshots/memory_arithmetic.png" alt="Memory Arithmetic" width="480" />
 ---
 
 ## E. Instructions to Assemble and Run
