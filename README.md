@@ -29,7 +29,8 @@ The program uses data declarations of different widths in `section .data`:
 - `dword_value` (`dd`) takes **4 bytes (32 bits)**
 - `qword_value`, `first_number`, `second_number`, and `signed_number` (`dq`) each take **8 bytes (64 bits)**
 
-Unlike variables declared with `db`/`dw`/`dd`/`dq` that occupy bytes in memory, `MULTIPLIER equ 3` is an assembler constant defined at assembly time—it has no memory address and is substituted directly by NASM wherever referenced.
+- **Difference between `db`, `dw`, `dd`, and `dq`:** All four directives define and initialize data in memory, differing only in width: `db` is 1 byte (8 bits), `dw` is 2 bytes (16 bits), `dd` is 4 bytes (32 bits), and `dq` is 8 bytes (64 bits).
+- **Difference between a variable and a constant in NASM:** Memory variables (`byte_value`, `first_number`, `stored_byte`, etc.) occupy memory locations with addresses and can be read or updated during execution, whereas `MULTIPLIER equ 3` is an assembler constant with no memory address of its own—NASM substitutes its value directly during assembly.
 
 Hexadecimal notation makes binary data easier to read because each hex digit represents four bits. For example, decimal `42` (`0x2A`) is `00101010` in binary (8-bit form) and `0x2A` in hexadecimal.
 
@@ -96,7 +97,6 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 
 ### Verification Screenshots
 
-### Verification Screenshots
 
 - Registers (`info registers`):
 
@@ -109,6 +109,7 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 - Part C Arithmetic Results (`res_*`):
 
 <img src="docs/screenshots/memory_arithmetic.png" alt="Memory Arithmetic" width="480" />
+
 ---
 
 ## E. Instructions to Assemble and Run
@@ -122,6 +123,6 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 
 ## F. Reflection
 
-Assembly language is not completely new from college experience, though prior practice was limited and the language still feels harder than other programming languages. Working closer to the processor made a strong impression because low-level control feels much more engaging than abstract code, and assembly itself exists to make machine instructions readable instead of working directly with raw binary. Instructions define the actions to take, memory holds data and results across steps, and registers act as fast working locations where the processor loads values and executes those instructions, so all three depend on one another during execution, even though the exact mechanics of their interaction still take time to fully grasp.
+Assembly language is not completely new from college experience, though prior practice was limited and the language still feels harder than other programming languages. Working closer to the processor made a strong impression because low-level control feels much more engaging than abstract code, and assembly itself exists to make machine instructions readable instead of working directly with raw binary. Instructions define the actions to take, memory holds data and results across steps, and registers act as fast working locations where the processor loads values and executes those instructions, so all three depend on one another during execution, even though the exact mechanics of their interaction still take time to fully grasp. Practical challenges also included matching operand and register sizes carefully, clearing `rdx` before `div`, and double-checking everything step by step in the debugger.
 
 The main difference between assembly and high-level languages is how much hardware detail is exposed: high-level languages hide low-level mechanics and are easier to pick up, whereas assembly is more verbose and requires explicit control over registers and operations. In practice, assembly is used selectively, such as in microcontrollers, drivers, bootloaders, cryptography, performance-critical routines, or reverse engineering, while other languages cover most everyday development, including web applications, mobile apps, games, and backend systems.
