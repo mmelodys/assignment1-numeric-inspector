@@ -6,7 +6,7 @@ This assignment is an introductory x86-64 assembly task in NASM syntax using SAS
 
 In the implementation, variables of different sizes (`byte`, `word`, `dword`, `qword`), a negative value, and a constant are declared in `.data`, transferred through registers into `.bss`, and used for addition, subtraction, multiplication, division (quotient and remainder), and signed addition, with all outputs verified in the SASM debugger.
 
----
+
 
 ## B. Environment and Program Structure
 
@@ -19,7 +19,7 @@ The code is split into three sections:
 
 Execution begins at the `main:` label declared with `global main`. CPU registers are used to load values and run operations directly in the processor, while memory in `.data` and `.bss` stores the input data, copied values, and final results.
 
----
+
 
 ## C. Data Representation
 
@@ -70,7 +70,7 @@ On x86-64, memory uses little-endian ordering, storing the least significant byt
 10. **What is the role of the instruction pointer and general-purpose registers in program execution?**  
     The instruction pointer (`RIP` on x86-64) keeps track of the memory address of the next instruction to fetch and run. General-purpose registers hold working numbers, addresses, and intermediate or final calculation results while the program executes.
 
----
+
 
 ## D. Implementation and Results
 
@@ -110,7 +110,7 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 
 <img src="docs/screenshots/memory_arithmetic.png" alt="Memory Arithmetic" width="480" />
 
----
+
 
 ## E. Instructions to Assemble and Run
 
@@ -119,7 +119,7 @@ In the arithmetic stage, `ADD` computes `125 + 8 = 133` (`res_add`) and `-37 + 8
 3. Click **Build** (or press `Ctrl+F9`) to assemble and link the program.
 4. Click **Run** to execute the program, or start **Debug** (`F5`) and inspect registers (`info registers`) and memory variables (`x/gx &stored_byte`, `x/gd &res_add`, etc.) in the GDB command bar.
 
----
+
 
 ## F. Reflection
 
